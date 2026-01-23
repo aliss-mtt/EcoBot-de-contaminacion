@@ -5,7 +5,7 @@ import random
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='$', intents=intents)
+bot = commands.Bot(command_prefix='$', intents=intents) 
 
 
 @bot.event
@@ -37,5 +37,10 @@ async def reto(ctx):
     await ctx.send(random.choice(retos))
 
 
-
+@bot.command()
+async def contaminacion(ctx):
+    with open('mem_contaminacion/reciclaje.jpeg', 'rb') as f:
+        picture = discord.File(f)
+    await ctx.send(file=picture)
+    
 bot.run()
